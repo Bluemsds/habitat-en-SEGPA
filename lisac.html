@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mon LISAC · Bac Pro ORGO · L'habitat en SEGPA</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Mon LISAC : livret de suivi des compétences du Bac Pro ORGO, rempli par l'adulte (PP ou équipe).
+   Même style que Mon suivi. Données dans le navigateur (clé habitat-segpa-lisac-v1), impression A4 par élève. */
+:root{--bg:#F4F6F9;--surface:#FFFFFF;--ink:#101828;--muted:#3E4A5C;--line:#101828;--soft:#CDD5E1;--accent:#1F4FD1;--accent-ink:#FFFFFF;--chip:#E8EEFF;--pop:#FFC928;
+--l1:#b3261e;--l1-bg:#fde2df;--l2:#8a5a00;--l2-bg:#fdf0d5;--l3:#1e6b3f;--l3-bg:#dcf3e5;--l4:#1a4f8a;--l4-bg:#dceafb;color-scheme:light;
+--f-display:"Bricolage Grotesque","Arial Black",sans-serif;--f-body:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding-block:18px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:14px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--f-display);font-weight:800;margin:0;line-height:1.08;text-wrap:balance;letter-spacing:-.02em}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.back{font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;font-size:14px;text-decoration:none}
+h1{font-size:clamp(32px,5vw,46px);text-transform:uppercase}
+.sub{margin:2px 0 0;color:var(--muted);font-weight:700}
+.top-r{display:grid;gap:6px;justify-items:end}
+.privacy{display:flex;gap:8px;align-items:center;color:var(--l3);font-weight:700;font-size:14px}
+.privacy span{color:var(--muted);font-weight:400}
+.toxl{font-weight:700;color:var(--accent);font-size:15px}
+.note{background:var(--surface);border:2px solid var(--line);border-left:8px solid var(--pop);border-radius:12px;padding:12px 16px;font-size:15px;color:var(--muted)}
+.note b{color:var(--ink)}
+
+.classbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cchip{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;font-weight:700;display:inline-flex;gap:8px;align-items:center}
+.cchip small{font-weight:400;color:var(--muted)}
+.cchip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.cchip[aria-pressed="true"] small{color:#fff;opacity:.8}
+.cchip.add{border-style:dashed;color:var(--muted)}
+.addc{display:flex;gap:8px;flex-wrap:wrap}
+input[type=text],input[type=date],input[type=number],select,textarea{border:2px solid var(--soft);background:var(--surface);border-radius:8px;padding:8px 11px;min-width:0;width:100%}
+textarea{resize:vertical;min-height:64px}
+input[type=number]{max-width:110px}
+.btn{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 16px;font-weight:700}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.danger{color:var(--l1)}
+.btn.small{padding:5px 12px;font-size:14px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.tabs{display:flex;gap:4px;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:4px}
+.tab{flex:1;border:0;background:transparent;border-radius:9px;padding:12px 8px;font-weight:700;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff}
+
+.panel{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:18px;min-width:0;display:grid;gap:14px;align-content:start}
+.panel h3{font-size:22px;text-transform:uppercase}
+.empty{text-align:center;color:var(--muted)}
+.empty h2{font-size:28px;color:var(--ink);margin-bottom:6px}
+.fld{display:grid;gap:4px;min-width:0}
+.fld label,.lbl{font-weight:700;font-size:14px;color:var(--muted)}
+.hint{font-size:14px;color:var(--muted);margin:0}
+.schips{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Fiche élève */
+.who{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:12px;align-items:end}
+.who .btn{white-space:nowrap}
+.subtabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.stab{flex:1 0 auto;border:2px solid var(--soft);background:var(--surface);border-radius:12px;padding:8px 14px;text-align:left;display:grid;gap:0}
+.stab b{font-size:15px}
+.stab small{font-size:13px;color:var(--muted)}
+.stab[aria-selected="true"]{border-color:var(--accent);box-shadow:3px 3px 0 var(--accent)}
+.stab[aria-selected="true"] b{color:var(--accent)}
+.semrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.semrow .lbl{margin-right:6px}
+.semchip{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 14px;font-weight:700;position:relative}
+.semchip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.semchip.done::after{content:"";position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:#2e9a5c;border:2px solid #fff}
+
+/* Compétences */
+.eph{display:flex;align-items:baseline;gap:10px;border-top:2px solid var(--line);padding-top:12px;margin-top:4px}
+.eph small{font-family:var(--f-body);font-size:14px;font-weight:400;color:var(--muted);text-transform:none;letter-spacing:0}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"info set" "hist cm";gap:8px 16px;padding:12px 0;border-top:1px solid var(--soft);align-items:center}
+.cinfo{grid-area:info;display:flex;gap:10px;align-items:baseline;min-width:0}
+.code{font-family:var(--f-display);font-weight:800;font-size:20px;min-width:42px}
+.clib{font-weight:700}
+.lvset{grid-area:set;justify-self:end;display:grid;grid-template-columns:repeat(5,52px);gap:6px}
+.lv{border:2px solid var(--soft);background:var(--surface);border-radius:10px;padding:9px 0;font-weight:800;font-size:17px;color:var(--muted)}
+.lv:hover{border-color:var(--muted)}
+.lv[aria-pressed="true"].l0{background:var(--chip);color:var(--ink);border-color:var(--ink)}
+.lv[aria-pressed="true"].l1{background:var(--l1-bg);color:var(--l1);border-color:var(--l1)}
+.lv[aria-pressed="true"].l2{background:var(--l2-bg);color:var(--l2);border-color:var(--l2)}
+.lv[aria-pressed="true"].l3{background:var(--l3-bg);color:var(--l3);border-color:var(--l3)}
+.lv[aria-pressed="true"].l4{background:var(--l4-bg);color:var(--l4);border-color:var(--l4)}
+.hist{grid-area:hist;display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding-left:52px}
+.trail6{display:flex;gap:3px}
+.trail6 span{width:30px;height:24px;border-radius:5px;font-size:12px;font-weight:700;display:grid;place-items:center;background:#F1F3F7;color:#8a94a6}
+.trail6 span.now{outline:2px solid var(--ink);outline-offset:1px}
+.best{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.cm{grid-area:cm;justify-self:end;font-size:14px}
+.cm summary{cursor:pointer;color:var(--muted);font-weight:700}
+.cm input{margin-top:6px;width:min(284px,80vw)}
+.lvb{display:inline-grid;place-items:center;min-width:30px;font-size:14px;font-weight:800;padding:2px 8px;border-radius:5px;background:#F1F3F7;color:#8a94a6}
+.c-l0{background:var(--chip)!important;color:var(--muted)!important}
+.c-l1{background:var(--l1-bg)!important;color:var(--l1)!important}
+.c-l2{background:var(--l2-bg)!important;color:var(--l2)!important}
+.c-l3{background:var(--l3-bg)!important;color:var(--l3)!important}
+.c-l4{background:var(--l4-bg)!important;color:var(--l4)!important}
+.compsum{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sum{border:2px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:6px}
+.sum b{font-family:var(--f-display);font-size:30px;line-height:1}
+.sum b small{font-family:var(--f-body);font-size:15px;font-weight:400;color:var(--muted)}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--chip)}
+.bar i{display:block;height:100%;background:#2e9a5c}
+.bar.warn i{background:#d99a1e}
+details.scale summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:15px}
+.scale table{border-collapse:collapse;margin-top:8px;font-size:15px;width:100%}
+.scale td{border-top:1px solid var(--soft);padding:6px 8px;vertical-align:top}
+.scale td:first-child{width:52px;text-align:center}
+
+/* Bilans, PFMP, dossier */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid2 .wide{grid-column:1/-1}
+.card{border:2px solid var(--soft);border-radius:12px;padding:14px;display:grid;gap:10px}
+.card-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card-h b{font-family:var(--f-display);font-size:19px}
+.row3{display:grid;grid-template-columns:minmax(0,3fr) 110px minmax(0,2fr);gap:12px}
+.pfsum{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:14px}
+.pfsum .big{font-family:var(--f-display);font-size:40px;font-weight:800;line-height:1;grid-row:span 2}
+.pfsum .big small{font-family:var(--f-body);font-size:16px;font-weight:400;color:var(--muted)}
+.objrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.epbox{display:grid;gap:10px;border-top:2px solid var(--line);padding-top:12px}
+.ephead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.stat{font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px}
+.stat.ok{background:var(--l3-bg);color:var(--l3)}
+.stat.todo{background:var(--l2-bg);color:var(--l2)}
+.row4{display:grid;grid-template-columns:minmax(0,1fr) 150px 110px;gap:12px}
+.cchips{display:flex;gap:6px;flex-wrap:wrap}
+.cc{border:2px solid var(--soft);background:var(--surface);border-radius:8px;padding:4px 10px;font-weight:700;font-size:14px;color:var(--muted)}
+.cc[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* La classe */
+.tscroll{overflow-x:auto;border:2px solid var(--line);border-radius:12px}
+table.cls{border-collapse:collapse;width:100%;font-size:15px;white-space:nowrap}
+table.cls th,table.cls td{padding:7px 8px;border-bottom:1px solid var(--soft);text-align:center}
+table.cls th{background:var(--ink);color:#fff;font-size:13px;position:sticky;top:0}
+table.cls th.ep{background:#2b3648}
+table.cls td.nm{text-align:left;position:sticky;left:0;background:var(--surface);font-weight:700}
+table.cls td.nm button{border:0;background:none;padding:0;font-weight:700;color:var(--accent);text-decoration:underline}
+table.cls td.lvc{min-width:34px;font-weight:800;background:#F7F8FA;color:#8a94a6}
+.ok-t{color:var(--l3);font-weight:700}.todo-t{color:var(--l2);font-weight:700}
+
+/* Gérer, sauvegarder */
+details.more{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:14px 18px}
+details.more summary{cursor:pointer;font-weight:700;font-family:var(--f-display);font-size:20px}
+details.more[open] summary{margin-bottom:12px}
+details.more .in{display:grid;gap:14px}
+.strow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--soft)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+
+@media (max-width:760px){
+  .crow{grid-template-columns:1fr;grid-template-areas:"info" "set" "hist" "cm"}
+  .lvset{grid-template-columns:repeat(5,1fr);justify-self:stretch}
+  .hist{padding-left:0}
+  .cm{justify-self:start}
+  .compsum,.grid2,.row3,.row4{grid-template-columns:1fr}
+  .who{grid-template-columns:1fr 1fr}
+  .who .fld:first-child{grid-column:1/-1}
+  .top-r{justify-items:start}
+}
+
+/* Impression : seul le livret s'imprime */
+#print{display:none}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;font-size:10pt}
+  .wrap,.toast{display:none!important}
+  #print{display:block}
+  .livret{break-after:page}
+  .livret:last-child{break-after:auto}
+  .livret h1{font-size:17pt;text-transform:none}
+  .livret h2{font-size:12pt;margin:12px 0 5px;text-transform:uppercase;border-bottom:1.5pt solid #101828;padding-bottom:2px}
+  .livret .p-sub{margin:2px 0 8px;color:#3E4A5C}
+  .livret table{border-collapse:collapse;width:100%;margin-bottom:4px;break-inside:auto}
+  .livret tr{break-inside:avoid}
+  .livret th,.livret td{border:.75pt solid #6b7280;padding:3px 5px;vertical-align:top;text-align:left}
+  .livret th{background:#E8EEFF;font-size:9pt}
+  .livret td.c,.livret th.c{text-align:center}
+  .livret .id td{border:0;padding:1px 10px 1px 0}
+  .livret .small{font-size:8.5pt;color:#3E4A5C}
+  .livret .sig{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;break-inside:avoid}
+  .livret .sig div{border:.75pt solid #6b7280;height:70px;padding:4px 6px;font-size:9pt}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <a class="back" href="index.html#lycee">← L'habitat en SEGPA · Lycée pro</a>
+      <h1>Mon LISAC</h1>
+      <p class="sub">Livret de suivi des compétences · Bac Pro ORGO</p>
+    </div>
+    <div class="top-r">
+      <div class="privacy">● Reste sur cet appareil <span>· aucun envoi</span></div>
+      <a class="toxl" href="fiches/lycee-pro/LISAC_Bac_Pro_ORGO.xlsx">Préférer le classeur Excel →</a>
+    </div>
+  </header>
+
+  <div class="note"><b>Outil de collègue, non officiel.</b> Le LISAC est prévu par le référentiel (annexe IV.3). Il est rempli par l'adulte : professeur principal ou équipe pédagogique. L'échelle NE et 1 à 4 est une proposition, en attendant les grilles nationales. Les données restent dans ce navigateur : pensez à sauvegarder.</div>
+
+  <nav class="classbar" id="classbar" aria-label="Mes classes"></nav>
+  <div id="main"></div>
+
+  <details class="more" id="manage">
+    <summary>Gérer la classe</summary>
+    <div class="in" id="manageIn"></div>
+  </details>
+  <details class="more">
+    <summary>Sauvegarder ou exporter</summary>
+    <div class="in">
+      <p class="hint">Les livrets sont gardés dans ce navigateur. Si vous changez d'ordinateur ou videz le navigateur, ils sont perdus : téléchargez une sauvegarde de temps en temps.</p>
+      <div class="btns">
+        <button class="btn primary" data-act="backup">Télécharger une sauvegarde</button>
+        <label class="btn" for="restore">Restaurer une sauvegarde</label>
+        <input type="file" id="restore" accept=".json,application/json" hidden>
+      </div>
+      <div class="btns">
+        <button class="btn" data-act="csv">Tableau de la classe (.csv pour Excel)</button>
+      </div>
+    </div>
+  </details>
+</div>
+<div id="print" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const KEY='habitat-segpa-lisac-v1';
+const SEMS=['S1','S2','S3','S4','S5','S6'];
+const LVS=['NE','1','2','3','4'];
+const COMPS=[
+ ['E2','C1','Analyser les informations liées à l’intervention'],
+ ['E2','C2','Produire des documents écrits et graphiques'],
+ ['E2','C3','Choisir et quantifier des matériaux et matériels'],
+ ['E2','C4','Évaluer les besoins en main d’œuvre'],
+ ['E31','C5','Organiser l’intervention'],
+ ['E31','C6','Sécuriser l’intervention'],
+ ['E31','C7','Encadrer une équipe'],
+ ['E31','C8','Relever et implanter un ouvrage'],
+ ['E31','C9','Réaliser des travaux de déconstruction'],
+ ['E31','C10','Réaliser des ouvrages en maçonnerie'],
+ ['E31','C11','Réaliser des ouvrages en béton armé'],
+ ['E32','C12','Contrôler la conformité des supports et des ouvrages'],
+ ['E32','C13','Réceptionner des approvisionnements'],
+ ['E32','C14','Communiquer les données de suivi de travaux']];
+const EPS=[{id:'E2',lo:2,hi:3},{id:'E31',lo:3,hi:4},{id:'E32',lo:3,hi:4}];
+const SCALE=[['NE','Non évalué','La compétence n’a pas encore été mise en situation'],
+ ['1','Non maîtrisé','La plupart des critères ne sont pas atteints, même avec aide'],
+ ['2','Insuffisamment maîtrisé','Une partie des critères est atteinte, avec une aide fréquente'],
+ ['3','Maîtrisé','Les critères sont atteints en autonomie, avec quelques rappels'],
+ ['4','Bien maîtrisé','Tous les critères sont atteints en autonomie ; l’élève justifie ses choix']];
+const STATUTS=['Scolaire','Apprenti','Formation continue'];
+const BIL=[['sit','Situations évaluées (compétences visées)'],['forts','Points forts'],['trav','Points à travailler'],['obj','Objectifs (3 au maximum)'],['avis','Avis de l’élève']];
+const SECS=[['comp','Compétences'],['bil','Bilans semestriels'],['pf','PFMP'],['ds','Dossier de synthèse']];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const compsOf=ep=>COMPS.filter(c=>c[0]===ep);
+
+let S=load();
+function blank(){return {classes:[],cur:null,st:null,view:'el',sec:'comp',sem:'S1'}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.classes))return Object.assign(blank(),s)}catch(e){}return blank()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Enregistrement impossible dans ce navigateur : téléchargez une sauvegarde.')}}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+
+function newStudent(name){return {id:uid(),name,statut:'Scolaire',obj:20,lv:{},com:{},bil:{},pf:[],ds:{E2:[],E31:[],E32:[]}}}
+function fix(st){st.lv=st.lv||{};st.com=st.com||{};st.bil=st.bil||{};st.pf=st.pf||[];st.ds=Object.assign({E2:[],E31:[],E32:[]},st.ds||{});if(!(st.obj>0))st.obj=20;return st}
+function cls(){return S.classes.find(c=>c.id===S.cur)||S.classes[0]||null}
+function stu(c){if(!c||!c.students.length)return null;return fix(c.students.find(s=>s.id===S.st)||c.students[0])}
+
+const val=(st,code,sem)=>(st.lv[code]||{})[sem]||'';
+function best(st,code){const n=SEMS.map(s=>val(st,code,s)).filter(v=>v&&v!=='NE').map(Number);return n.length?Math.max(...n):null}
+const lc=v=>v===''||v==null?'':(v==='NE'?'c-l0':'c-l'+v);
+const pfTotal=st=>st.pf.reduce((a,p)=>a+(parseFloat(String(p.w||'').replace(',','.'))||0),0);
+const fmtN=n=>String(Math.round(n*10)/10).replace('.',',');
+const bilDone=(st,s)=>{const b=st.bil[s];return !!b&&BIL.some(([k])=>(b[k]||'').trim())};
+const dsCount=(st,ep)=>st.ds[ep].filter(x=>(x.t||'').trim()).length;
+const dsOk=(st,e)=>{const n=dsCount(st,e.id);return n>=e.lo&&n<=e.hi};
+const fmtDate=d=>{if(!d)return '';const [y,m,j]=d.split('-');return j?`${j}/${m}/${y}`:d};
+
+function setPath(o,path,v){const k=path.split('.');let x=o;for(let i=0;i<k.length-1;i++){const key=/^\d+$/.test(k[i])?+k[i]:k[i];if(x[key]==null)x[key]={};x=x[key]}x[k[k.length-1]]=v}
+
+/* ---------- Rendu ---------- */
+function render(){
+  const c=cls();if(c)S.cur=c.id;
+  $('#classbar').innerHTML=S.classes.map(k=>`<button class="cchip" data-act="cls" data-id="${k.id}" aria-pressed="${c&&k.id===c.id}">${esc(k.name)} <small>${k.students.length} élève${k.students.length>1?'s':''}</small></button>`).join('')
+    +`<button class="cchip add" data-act="showadd">＋ Nouvelle classe</button>`
+    +`<form class="addc" id="addcForm" hidden><input type="text" id="newc" placeholder="Ex. 2de ORGO, 1re ORGO…" aria-label="Nom de la nouvelle classe"><button class="btn primary">Créer</button></form>`;
+  const m=$('#main');
+  if(!c){
+    m.innerHTML=`<div class="panel empty"><h2>Commencez par une classe</h2><p class="hint">Créez votre classe, ajoutez les prénoms, puis remplissez le livret de chaque élève au fil des semestres.</p>
+      <form class="addc" id="firstForm" style="justify-content:center"><input type="text" id="firstc" placeholder="Ex. 2de ORGO" aria-label="Nom de la classe" style="width:auto"><button class="btn primary">Créer la classe</button></form>
+      <p><button class="btn" data-act="example">Voir un exemple (élèves fictifs)</button></p></div>`;
+    $('#manage').hidden=true;return;
+  }
+  $('#manage').hidden=false;
+  m.innerHTML=`<div class="tabs" role="tablist"><button class="tab" role="tab" data-act="view" data-v="el" aria-selected="${S.view==='el'}">Livret d'un élève</button><button class="tab" role="tab" data-act="view" data-v="cl" aria-selected="${S.view==='cl'}">La classe</button></div>
+    <div class="panel">${S.view==='cl'?vClasse(c):vEleve(c)}</div>`;
+  renderManage(c);
+}
+
+function vEleve(c){
+  const st=stu(c);
+  if(!st)return `<div class="empty"><h2>Aucun élève</h2><p class="hint">Ajoutez les prénoms dans « Gérer la classe », en bas de la page.</p><button class="btn primary" data-act="openmanage">Ajouter des élèves</button></div>`;
+  S.st=st.id;
+  const nEv=COMPS.filter(([,code])=>SEMS.some(s=>val(st,code,s))).length;
+  const nB=SEMS.filter(s=>bilDone(st,s)).length;
+  const nD=EPS.filter(e=>dsOk(st,e)).length;
+  const badge={comp:`${nEv} / 14 renseignées`,bil:`${nB} / 6 faits`,pf:`${fmtN(pfTotal(st))} / ${st.obj} semaines`,ds:`${nD} / 3 épreuves prêtes`};
+  return `<div class="schips">${c.students.map(s=>`<button class="cchip" data-act="st" data-id="${s.id}" aria-pressed="${s.id===st.id}">${esc(s.name)}</button>`).join('')}</div>
+   <div class="who">
+     <div class="fld"><label for="f-name">Élève</label><input type="text" id="f-name" data-k="name" value="${esc(st.name)}"></div>
+     <div class="fld"><label for="f-statut">Statut</label><select id="f-statut" data-k="statut">${STATUTS.map(x=>`<option${x===st.statut?' selected':''}>${x}</option>`).join('')}</select></div>
+     <button class="btn primary" data-act="print">Imprimer le livret</button>
+   </div>
+   <div class="subtabs" role="tablist">${SECS.map(([k,l])=>`<button class="stab" role="tab" data-act="sec" data-v="${k}" aria-selected="${S.sec===k}"><b>${l}</b><small>${badge[k]}</small></button>`).join('')}</div>
+   <div id="sec">${({comp:secComp,bil:secBil,pf:secPf,ds:secDs})[S.sec](st)}</div>`;
+}
+
+function semRow(st,mark){return `<div class="semrow"><span class="lbl">Semestre</span>${SEMS.map(s=>`<button class="semchip${mark&&mark(s)?' done':''}" data-act="sem" data-v="${s}" aria-pressed="${s===S.sem}">${s}</button>`).join('')}</div>`}
+
+function rowHTML(st,[ep,code,lib]){
+  const cur=val(st,code,S.sem),b=best(st,code),com=st.com[code]||'';
+  return `<div class="crow" id="row-${code}">
+    <div class="cinfo"><span class="code">${code}</span><span class="clib">${esc(lib)}</span></div>
+    <div class="lvset" role="group" aria-label="Niveau de ${code} en ${S.sem}">${LVS.map(v=>`<button class="lv l${v==='NE'?0:v}" data-act="lv" data-c="${code}" data-v="${v}" aria-pressed="${cur===v}" title="${esc(SCALE[LVS.indexOf(v)][1])}">${v}</button>`).join('')}</div>
+    <div class="hist"><span class="trail6" aria-label="Historique">${SEMS.map(s=>{const v=val(st,code,s);return `<span class="${lc(v)}${s===S.sem?' now':''}" title="${s}">${v||s}</span>`}).join('')}</span>
+      <span class="best">Meilleur niveau <span class="lvb ${b?lc(String(b)):''}">${b??'—'}</span></span></div>
+    <details class="cm"${com?' open':''}><summary>Commentaire</summary><input type="text" data-k="com.${code}" value="${esc(com)}" aria-label="Commentaire ${code}"></details>
+  </div>`;
+}
+function compSum(st){
+  return EPS.map(e=>{const cs=compsOf(e.id),n=cs.filter(([,code])=>(best(st,code)||0)>=3).length;
+    return `<div class="sum"><span class="lbl">${e.id} · meilleur niveau 3 ou 4</span><b>${n} <small>/ ${cs.length}</small></b><div class="bar"><i style="width:${n/cs.length*100}%"></i></div></div>`}).join('');
+}
+function secComp(st){
+  return `${semRow(st,s=>COMPS.some(([,code])=>val(st,code,s)))}
+   <p class="hint">Touchez le niveau atteint en fin de <b>${S.sem}</b>. Touchez à nouveau pour effacer. Le meilleur niveau garde le plus haut atteint, pas une moyenne.</p>
+   <details class="scale"><summary>Que veulent dire NE, 1, 2, 3, 4 ?</summary><table>${SCALE.map(([v,l,d])=>`<tr><td><span class="lvb ${lc(v)}">${v}</span></td><td><b>${l}</b> · ${d}</td></tr>`).join('')}</table>
+     <p class="hint">Échelle proposée, en attendant les grilles nationales. Les critères de chaque compétence sont dans l'annexe III du référentiel.</p></details>
+   ${EPS.map(e=>`<h3 class="eph">${e.id} <small>${compsOf(e.id).length} compétences</small></h3>${compsOf(e.id).map(x=>rowHTML(st,x)).join('')}`).join('')}
+   <div class="compsum" id="compsum">${compSum(st)}</div>
+   <p class="hint">Indicatif : c'est la commission qui positionne l'élève sur la grille nationale, à partir du dossier de synthèse.</p>`;
+}
+
+function secBil(st){
+  const s=S.sem,b=st.bil[s]||{};
+  return `${semRow(st,x=>bilDone(st,x))}
+   <p class="hint">Bilan de fin de <b>${s}</b>, fait par l'équipe pédagogique, avec un entretien entre l'élève et deux professeurs au maximum.</p>
+   <div class="grid2">
+     ${BIL.map(([k,l])=>`<div class="fld${k==='sit'?' wide':''}"><label for="b-${k}">${l}</label><textarea id="b-${k}" data-k="bil.${s}.${k}" rows="3">${esc(b[k])}</textarea></div>`).join('')}
+     <div class="fld"><label for="b-date">Date de l'entretien</label><input type="date" id="b-date" data-k="bil.${s}.date" value="${esc(b.date)}"></div>
+     <div class="fld"><label for="b-profs">Professeurs présents à l'entretien</label><input type="text" id="b-profs" data-k="bil.${s}.profs" value="${esc(b.profs)}" placeholder="2 au maximum"></div>
+   </div>`;
+}
+
+function pfSumHTML(st){
+  const t=pfTotal(st),o=st.obj||20,r=Math.max(0,o-t);
+  return `<span class="big">${fmtN(t)} <small>/ ${o} sem.</small></span><div class="bar${t<o?' warn':''}"><i style="width:${Math.min(100,t/o*100)}%"></i></div>
+   <span>${r>0?`Reste <b>${fmtN(r)} semaine${r>1?'s':''}</b> à effectuer`:'<b class="ok-t">Objectif atteint</b>'}</span>`;
+}
+function secPf(st){
+  return `<div class="pfsum" id="pfsum">${pfSumHTML(st)}</div>
+   <div class="objrow"><label class="lbl" for="f-obj">Objectif du cycle</label><input type="number" id="f-obj" min="1" max="30" data-k="obj" value="${st.obj}"><span class="hint">20 semaines en 3 ans, 14 en cycle de 2 ans (arrêté du 23/01/2026, art. 4).</span></div>
+   <p class="hint">Bilan fait par le tuteur et un professeur, à partir du portfolio « activités en entreprise » que l'élève remplit.</p>
+   ${st.pf.map((p,i)=>`<div class="card">
+     <div class="card-h"><b>PFMP ${i+1}</b><button class="btn small danger" data-act="pfdel" data-i="${i}">Retirer</button></div>
+     <div class="row3">
+       <div class="fld"><label>Entreprise et type de chantier</label><input type="text" data-k="pf.${i}.ent" value="${esc(p.ent)}"></div>
+       <div class="fld"><label>Semaines</label><input type="number" min="0" max="20" step="0.5" data-k="pf.${i}.w" value="${esc(p.w)}"></div>
+       <div class="fld"><label>Dates</label><input type="text" data-k="pf.${i}.dates" value="${esc(p.dates)}" placeholder="du … au …"></div>
+     </div>
+     <div class="grid2">
+       <div class="fld"><label>Tâches du portfolio · compétences évaluées (niveau convenu)</label><textarea data-k="pf.${i}.taches" rows="3">${esc(p.taches)}</textarea></div>
+       <div class="fld"><label>Appréciation du tuteur · objectif pour la PFMP suivante</label><textarea data-k="pf.${i}.avis" rows="3">${esc(p.avis)}</textarea></div>
+     </div></div>`).join('')}
+   <div class="btns"><button class="btn primary" data-act="pfadd">＋ Ajouter une PFMP</button></div>`;
+}
+
+function dsHead(st,e){const n=dsCount(st,e.id),ok=dsOk(st,e);
+  return `<h3>${e.id}</h3><span class="stat ${ok?'ok':'todo'}">${ok?'Complet':'À compléter'} · ${n} situation${n>1?'s':''} (${e.lo} à ${e.hi} attendues)</span>`}
+function dsMiss(st,e){const used=new Set(st.ds[e.id].flatMap(x=>x.c||[]));const miss=compsOf(e.id).map(c=>c[1]).filter(c=>!used.has(c));
+  return miss.length?`Repère : compétences de ${e.id} absentes des situations choisies : <b>${miss.join(', ')}</b>.`:`Toutes les compétences de ${e.id} apparaissent dans au moins une situation.`}
+function secDs(st){
+  return `<p class="hint">En fin de cycle, choisissez les situations qui serviront de preuves pour la commission : 2 à 3 pour E2, 3 à 4 pour E31 et pour E32.</p>
+  ${EPS.map(e=>{const list=st.ds[e.id];return `<div class="epbox">
+    <div class="ephead" id="dsh-${e.id}">${dsHead(st,e)}</div>
+    ${list.map((x,i)=>`<div class="card">
+      <div class="card-h"><b>Situation ${i+1}</b><button class="btn small danger" data-act="dsdel" data-ep="${e.id}" data-i="${i}">Retirer</button></div>
+      <div class="row4">
+        <div class="fld"><label>Situation choisie</label><input type="text" data-k="ds.${e.id}.${i}.t" value="${esc(x.t)}"></div>
+        <div class="fld"><label>Lieu</label><select data-k="ds.${e.id}.${i}.lieu">${['','Établissement','PFMP'].map(o=>`<option value="${o}"${o===(x.lieu||'')?' selected':''}>${o||'—'}</option>`).join('')}</select></div>
+        <div class="fld"><label>Semestre</label><select data-k="ds.${e.id}.${i}.sem">${['',...SEMS].map(o=>`<option value="${o}"${o===(x.sem||'')?' selected':''}>${o||'—'}</option>`).join('')}</select></div>
+      </div>
+      <div class="fld"><span class="lbl">Compétences prouvées</span><div class="cchips">${compsOf(e.id).map(([,code,lib])=>`<button class="cc" data-act="dscomp" data-ep="${e.id}" data-i="${i}" data-c="${code}" aria-pressed="${(x.c||[]).includes(code)}" title="${esc(lib)}">${code}</button>`).join('')}</div></div>
+      <div class="fld"><label>Remarque</label><input type="text" data-k="ds.${e.id}.${i}.rq" value="${esc(x.rq)}"></div>
+    </div>`).join('')}
+    <div class="btns"><button class="btn" data-act="dsadd" data-ep="${e.id}"${list.length>=e.hi?' disabled':''}>＋ Ajouter une situation ${e.id}</button></div>
+    <p class="hint" id="dsm-${e.id}">${dsMiss(st,e)}</p>
+  </div>`}).join('')}`;
+}
+
+function vClasse(c){
+  if(!c.students.length)return `<div class="empty"><h2>Aucun élève</h2><button class="btn primary" data-act="openmanage">Ajouter des élèves</button></div>`;
+  c.students.forEach(fix);
+  return `<p class="hint">Meilleur niveau atteint par compétence, semaines de PFMP et état du dossier de synthèse. Touchez un prénom pour ouvrir son livret.</p>
+  <div class="tscroll"><table class="cls"><thead><tr><th>Élève</th>${COMPS.map(([ep,code])=>`<th class="${ep==='E31'?'ep':''}" title="${ep}">${code}</th>`).join('')}<th>PFMP</th><th>Bilans</th>${EPS.map(e=>`<th>${e.id}</th>`).join('')}</tr></thead>
+  <tbody>${c.students.map(st=>`<tr><td class="nm"><button data-act="open" data-id="${st.id}">${esc(st.name)}</button></td>
+    ${COMPS.map(([,code])=>{const b=best(st,code);return `<td class="lvc ${b?lc(String(b)):''}">${b??'·'}</td>`}).join('')}
+    <td class="${pfTotal(st)>=st.obj?'ok-t':''}">${fmtN(pfTotal(st))}/${st.obj}</td>
+    <td>${SEMS.filter(s=>bilDone(st,s)).length}/6</td>
+    ${EPS.map(e=>`<td class="${dsOk(st,e)?'ok-t':'todo-t'}">${dsOk(st,e)?'✓':dsCount(st,e.id)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <p class="hint">E2, E31, E32 : ✓ = nombre de situations attendu ; sinon, nombre de situations déjà choisies.</p>
+  <div class="btns"><button class="btn primary" data-act="printall">Imprimer tous les livrets</button><button class="btn" data-act="csv">Tableau (.csv pour Excel)</button></div>`;
+}
+
+function renderManage(c){
+  $('#manageIn').innerHTML=`<div class="grid2">
+    <div class="fld"><label for="m-name">Nom de la classe</label><input type="text" id="m-name" data-ck="name" value="${esc(c.name)}"></div>
+    <div class="fld"><label for="m-coh">Cohorte</label><input type="text" id="m-coh" data-ck="coh" value="${esc(c.coh)}" placeholder="Ex. 2026-2029"></div></div>
+   <div class="fld"><label for="m-add">Ajouter des élèves (un prénom par ligne)</label><textarea id="m-add" rows="3" placeholder="Prénom seulement, sans nom de famille"></textarea></div>
+   <div class="btns"><button class="btn primary" data-act="addst">Ajouter</button></div>
+   <div>${c.students.map(s=>`<div class="strow"><span>${esc(s.name)}</span><button class="btn small danger" data-act="rmst" data-id="${s.id}">Retirer</button></div>`).join('')}</div>
+   <div class="btns"><button class="btn danger" data-act="rmcls">Supprimer la classe</button></div>`;
+}
+
+/* ---------- Impression ---------- */
+function livret(c,st){
+  fix(st);
+  const filled=SEMS.filter(s=>bilDone(st,s)||(st.bil[s]||{}).date);
+  const today=new Date().toLocaleDateString('fr-FR');
+  return `<article class="livret">
+  <h1>Livret individuel de suivi d'acquisition des compétences (LISAC)</h1>
+  <p class="p-sub">Baccalauréat professionnel Organisation et réalisation du gros œuvre</p>
+  <table class="id"><tr><td><b>Élève :</b> ${esc(st.name)}</td><td><b>Classe :</b> ${esc(c.name)}</td><td><b>Cohorte :</b> ${esc(c.coh)}</td><td><b>Statut :</b> ${esc(st.statut)}</td></tr></table>
+  <h2>A. Compétences · niveau en fin de semestre</h2>
+  <table><thead><tr><th class="c">Épreuve</th><th class="c">Code</th><th>Compétence</th>${SEMS.map(s=>`<th class="c">${s}</th>`).join('')}<th class="c">Meilleur</th><th>Commentaire</th></tr></thead><tbody>
+  ${COMPS.map(([ep,code,lib])=>{const b=best(st,code);return `<tr><td class="c">${ep}</td><td class="c"><b>${code}</b></td><td>${esc(lib)}</td>${SEMS.map(s=>{const v=val(st,code,s);return `<td class="c ${lc(v)}">${v}</td>`}).join('')}<td class="c ${b?lc(String(b)):''}"><b>${b??'—'}</b></td><td>${esc(st.com[code])}</td></tr>`}).join('')}
+  </tbody></table>
+  <p class="small">${EPS.map(e=>{const cs=compsOf(e.id);return `${e.id} : ${cs.filter(([,code])=>(best(st,code)||0)>=3).length} / ${cs.length} au niveau 3 ou 4`}).join(' · ')}. Échelle proposée : NE non évalué · 1 non maîtrisé · 2 insuffisamment maîtrisé · 3 maîtrisé · 4 bien maîtrisé. Le meilleur niveau est le plus haut atteint. Indicatif : la commission positionne l'élève sur la grille nationale.</p>
+  <h2>B. Bilans semestriels</h2>
+  ${filled.length?`<table><thead><tr><th class="c">Sem.</th><th>Situations évaluées</th><th>Points forts</th><th>Points à travailler</th><th>Objectifs · avis de l'élève · entretien</th></tr></thead><tbody>
+   ${filled.map(s=>{const b=st.bil[s]||{};return `<tr><td class="c"><b>${s}</b></td><td>${esc(b.sit)}</td><td>${esc(b.forts)}</td><td>${esc(b.trav)}</td><td>${esc(b.obj)}${b.avis?`<br><i>Avis de l'élève :</i> ${esc(b.avis)}`:''}${b.date||b.profs?`<br><i>Entretien :</i> ${fmtDate(b.date)}${b.profs?' · '+esc(b.profs):''}`:''}</td></tr>`}).join('')}
+  </tbody></table>`:'<p class="small">Aucun bilan saisi.</p>'}
+  <h2>C. Périodes de formation en milieu professionnel</h2>
+  ${st.pf.length?`<table><thead><tr><th class="c">PFMP</th><th>Entreprise et chantier</th><th class="c">Sem.</th><th>Dates</th><th>Tâches · compétences évaluées</th><th>Appréciation du tuteur · objectif</th></tr></thead><tbody>
+   ${st.pf.map((p,i)=>`<tr><td class="c">${i+1}</td><td>${esc(p.ent)}</td><td class="c">${esc(p.w)}</td><td>${esc(p.dates)}</td><td>${esc(p.taches)}</td><td>${esc(p.avis)}</td></tr>`).join('')}
+  </tbody></table>`:''}
+  <p class="small"><b>Total : ${fmtN(pfTotal(st))} semaines sur ${st.obj}</b> · reste ${fmtN(Math.max(0,st.obj-pfTotal(st)))}.</p>
+  <h2>D. Dossier de synthèse</h2>
+  <table><thead><tr><th class="c">Épreuve</th><th class="c">N°</th><th>Situation choisie</th><th>Lieu</th><th class="c">Sem.</th><th>Compétences</th><th>Remarque</th></tr></thead><tbody>
+  ${EPS.map(e=>{const l=st.ds[e.id].filter(x=>(x.t||'').trim());return l.length?l.map((x,i)=>`<tr><td class="c">${e.id}</td><td class="c">${i+1}</td><td>${esc(x.t)}</td><td>${esc(x.lieu)}</td><td class="c">${esc(x.sem)}</td><td>${esc((x.c||[]).join(', '))}</td><td>${esc(x.rq)}</td></tr>`).join(''):`<tr><td class="c">${e.id}</td><td colspan="6" class="small">Aucune situation choisie (${e.lo} à ${e.hi} attendues).</td></tr>`}).join('')}
+  </tbody></table>
+  <div class="sig"><div>L'élève</div><div>Le professeur principal</div><div>Visa de l'établissement</div></div>
+  <p class="small">Édité le ${today} · modèle non officiel proposé par L'habitat en SEGPA (habitat-en-segpa.fr).</p>
+  </article>`;
+}
+function doPrint(html){$('#print').innerHTML=html;setTimeout(()=>window.print(),50)}
+
+/* ---------- Exemple ---------- */
+function example(){
+  const a=newStudent('Élève A (fictif)'),b=newStudent('Élève B (fictif)');
+  const lv={C1:[1,2,2,3],C2:[1,2,3,3],C3:['NE',1,2,3],C4:['NE','NE',1,2],C5:[2,2,3,3],C6:[2,3,3,4],C7:['NE','NE',1,2],C8:[1,2,2,3],C9:['NE',1,2,2],C10:[2,3,3,4],C11:[1,2,3,3],C12:[1,1,2,3],C13:['NE',1,2,2],C14:['NE','NE',1,2]};
+  for(const k in lv){a.lv[k]={};lv[k].forEach((v,i)=>a.lv[k][SEMS[i]]=String(v))}
+  Object.assign(a.com,{C4:'Calcul du crédit d’heures à retravailler',C7:'Donner des consignes à un binôme',C14:'Pointage incomplet en PFMP n°3'});
+  a.bil.S4={sit:'TP mur en blocs avec linteau (C5, C6, C10) · TP poteau coffré et coulé (C11) · Quantitatif d’une dalle (C1, C3, C4) · Contrôle d’un support (C12)',forts:'Sécurité sur le poste (C6) et maçonnerie (C10) au niveau 4 : autonome, auto-contrôles faits sans rappel',trav:'Crédit d’heures (C4) ; consignes à un binôme (C7) ; pointage des consommations (C14)',obj:'1. Crédit d’heures seul sur un ouvrage simple. 2. Animer un binôme en TP. 3. Pointage journalier en PFMP.',avis:'« À l’aise sur le chantier, moins sur les calculs de temps. »',profs:'2 professeurs (exemple)'};
+  a.pf=[{ent:'Entreprise de maçonnerie, rénovation de maison (exemple)',w:'4',taches:'Observation et aide à l’élévation de murs (C6 : 2, C10 : 2)',avis:'Motivé, doit porter ses EPI sans rappel'},
+    {ent:'Entreprise de gros œuvre, petit collectif (exemple)',w:'4',taches:'Coffrage de voiles, ferraillage (C11 : 2) · implantation avec le chef d’équipe (C8 : 2)',avis:'Progresse vite sur le coffrage'},
+    {ent:'Entreprise de maçonnerie, maison individuelle neuve (exemple)',w:'6',taches:'Murs du sous-sol en blocs (C10 : 4, C6 : 4) · dalle en prédalles (C11 : 3) · réception d’une livraison (C13 : 2) · pointage de l’équipe (C14 : 2)',avis:'Sûr sur le poste, plus de rigueur sur les papiers. Objectif : pointage d’une semaine et contrôle d’une livraison complète'}];
+  a.ds={E2:[{t:'Étude de dossier : mur de soutènement, quantitatif et crédit d’heures',lieu:'Établissement',sem:'S5',c:['C1','C3','C4']},{t:'Croquis d’exécution et préparation d’une ouverture de baie en rénovation',lieu:'Établissement',sem:'S6',c:['C1','C2']}],
+    E31:[{t:'Implantation et élévation d’un mur en blocs avec linteau, en chef de binôme',lieu:'Établissement',sem:'S5',c:['C5','C7','C8','C10']},{t:'Coffrage, ferraillage et coulage d’un poteau et d’une poutre',lieu:'Établissement',sem:'S6',c:['C6','C11']},{t:'Démolition partielle d’une cloison avec tri des déchets',lieu:'PFMP',sem:'S5',c:['C6','C9']},{t:'Pose d’une dalle en prédalles avec étaiement',lieu:'PFMP',sem:'S4',c:['C6','C11']}],
+    E32:[{t:'Contrôle d’un support et d’un ouvrage, fiche d’auto-contrôle',lieu:'Établissement',sem:'S6',c:['C12']},{t:'Réception de béton : essai d’affaissement et éprouvettes',lieu:'Établissement',sem:'S5',c:['C13']}]};
+  const lb={C1:[1,2],C2:[1,1],C5:[1,2],C6:[2,2],C8:['NE',1],C10:[1,2],C11:['NE',1]};
+  for(const k in lb){b.lv[k]={};lb[k].forEach((v,i)=>b.lv[k][SEMS[i]]=String(v))}
+  b.pf=[{ent:'Entreprise de maçonnerie (exemple)',w:'4',taches:'Aide à l’élévation de murs (C10 : 1)',avis:'Ponctuel, à encourager'}];
+  const c={id:uid(),name:'Exemple (fictif)',coh:'2026-2029',students:[a,b]};
+  S.classes.push(c);S.cur=c.id;S.st=a.id;S.view='el';S.sec='comp';S.sem='S4';save();render();
+}
+
+/* ---------- Événements ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
+  const a=b.dataset.act,c=cls(),st=c&&stu(c);
+  switch(a){
+    case 'cls':S.cur=b.dataset.id;S.st=null;break;
+    case 'showadd':{const f=$('#addcForm');f.hidden=!f.hidden;if(!f.hidden)$('#newc').focus();return}
+    case 'example':example();return;
+    case 'view':S.view=b.dataset.v;break;
+    case 'st':S.st=b.dataset.id;break;
+    case 'open':S.st=b.dataset.id;S.view='el';break;
+    case 'sec':S.sec=b.dataset.v;break;
+    case 'sem':S.sem=b.dataset.v;break;
+    case 'lv':{const code=b.dataset.c,v=b.dataset.v;st.lv[code]=st.lv[code]||{};
+      if(st.lv[code][S.sem]===v)delete st.lv[code][S.sem];else st.lv[code][S.sem]=v;
+      save();const row=$('#row-'+code);row.outerHTML=rowHTML(st,COMPS.find(x=>x[1]===code));$('#compsum').innerHTML=compSum(st);
+      const nb=$(`#row-${code} .lv[data-v="${v}"]`);if(nb)nb.focus();return}
+    case 'pfadd':st.pf.push({ent:'',w:'',dates:'',taches:'',avis:''});break;
+    case 'pfdel':{const p=st.pf[+b.dataset.i];if((p.ent||p.taches||p.avis||p.w)&&!confirm(`Retirer la PFMP ${+b.dataset.i+1} ?`))return;st.pf.splice(+b.dataset.i,1);break}
+    case 'dsadd':st.ds[b.dataset.ep].push({t:'',lieu:'',sem:'',c:[],rq:''});break;
+    case 'dsdel':{const l=st.ds[b.dataset.ep];if((l[+b.dataset.i].t||'').trim()&&!confirm('Retirer cette situation ?'))return;l.splice(+b.dataset.i,1);break}
+    case 'dscomp':{const x=st.ds[b.dataset.ep][+b.dataset.i];x.c=x.c||[];const k=x.c.indexOf(b.dataset.c);if(k<0)x.c.push(b.dataset.c);else x.c.splice(k,1);
+      x.c.sort((p,q)=>+p.slice(1)-+q.slice(1));save();b.setAttribute('aria-pressed',k<0);const e2=EPS.find(z=>z.id===b.dataset.ep);$('#dsm-'+e2.id).innerHTML=dsMiss(st,e2);return}
+    case 'print':doPrint(livret(c,st));return;
+    case 'printall':doPrint(c.students.map(s=>livret(c,s)).join(''));return;
+    case 'openmanage':{const d=$('#manage');d.open=true;d.scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#m-add').focus(),300);return}
+    case 'addst':{const names=$('#m-add').value.split('\n').map(s=>s.trim()).filter(Boolean);if(!names.length)return;
+      names.forEach(n=>c.students.push(newStudent(n)));toast(`${names.length} élève${names.length>1?'s':''} ajouté${names.length>1?'s':''}`);break}
+    case 'rmst':{const s=c.students.find(x=>x.id===b.dataset.id);if(!confirm(`Retirer ${s.name} et tout son livret ? Ce n'est pas réversible (sauf sauvegarde).`))return;
+      c.students=c.students.filter(x=>x.id!==s.id);if(S.st===s.id)S.st=null;break}
+    case 'rmcls':if(!confirm(`Supprimer la classe « ${c.name} » et tous ses livrets ? Ce n'est pas réversible (sauf sauvegarde).`))return;
+      S.classes=S.classes.filter(x=>x.id!==c.id);S.cur=null;S.st=null;break;
+    case 'backup':{const d=new Date().toISOString().slice(0,10);download(`LISAC_sauvegarde_${d}.json`,JSON.stringify(S,null,1),'application/json');return}
+    case 'csv':{if(!c)return;const sep=';',q=v=>{v=String(v??'');return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+      const head=['Élève','Statut',...COMPS.map(x=>x[1]+' (meilleur)'),'PFMP semaines','Objectif PFMP','Bilans faits',...EPS.map(x=>x.id+' situations')];
+      const rows=c.students.map(s=>{fix(s);return [s.name,s.statut,...COMPS.map(([,code])=>best(s,code)??''),fmtN(pfTotal(s)),s.obj,SEMS.filter(x=>bilDone(s,x)).length,...EPS.map(x=>dsCount(s,x.id))]});
+      download(`LISAC_${c.name.replace(/[^\wÀ-ÿ-]+/g,'_')}.csv`,'﻿'+[head,...rows].map(r=>r.map(q).join(sep)).join('\r\n'),'text/csv');return}
+  }
+  save();render();
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();const inp=e.target.querySelector('input');const n=inp.value.trim();if(!n)return;
+  const c={id:uid(),name:n,coh:'',students:[]};S.classes.push(c);S.cur=c.id;S.st=null;save();render();
+  const d=$('#manage');d.open=true;setTimeout(()=>{d.scrollIntoView({behavior:'smooth'});$('#m-add').focus()},50);
+});
+document.addEventListener('input',e=>{
+  const el=e.target;const c=cls();if(!c)return;
+  if(el.dataset.ck){c[el.dataset.ck]=el.value;save();if(el.dataset.ck==='name'){const ch=$(`#classbar [data-id="${c.id}"]`);if(ch)ch.firstChild.textContent=el.value+' '}return}
+  const k=el.dataset.k;if(!k)return;const st=stu(c);
+  let v=el.value;if(k==='obj'){v=parseInt(v,10);if(!(v>0))return}
+  setPath(st,k,v);save();
+  if(k==='name'){const ch=$(`.schips [data-id="${st.id}"]`);if(ch)ch.textContent=v}
+  if(k==='obj'||/^pf\.\d+\.w$/.test(k)){const p=$('#pfsum');if(p)p.innerHTML=pfSumHTML(st)}
+  const m=k.match(/^ds\.(E\d+)\.\d+\.t$/);if(m){const e2=EPS.find(z=>z.id===m[1]);$('#dsh-'+e2.id).innerHTML=dsHead(st,e2)}
+});
+$('#restore').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.classes))throw 0;
+    if(!confirm(`Remplacer les livrets de ce navigateur par la sauvegarde (${d.classes.length} classe${d.classes.length>1?'s':''}) ?`))return;
+    S=Object.assign(blank(),d);save();render();toast('Sauvegarde restaurée')}catch(_){toast('Ce fichier n’est pas une sauvegarde du LISAC.')}
+    e.target.value=''};
+  r.readAsText(f);
+});
+function download(name,text,type){const u=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+
+render();
+</script>
+</body>
+</html>
