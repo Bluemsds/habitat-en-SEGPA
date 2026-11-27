@@ -99,7 +99,16 @@ input[type=number]{max-width:110px}
 .crit{font-size:14px}
 .crit summary{cursor:pointer;color:var(--accent);font-weight:700}
 .crit[open]{flex-basis:100%;background:#F7F9FC;border:1px solid var(--soft);border-radius:10px;padding:8px 12px}
-.crit ul{margin:8px 0 6px;padding-left:20px;display:grid;gap:4px;color:var(--ink);font-size:15px}
+.crit ul{margin:8px 0 6px;padding:0;list-style:none;display:grid;gap:4px;color:var(--ink);font-size:15px}
+.crit label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:4px 6px;border-radius:6px}
+.crit label:hover{background:var(--chip)}
+.crit input[type=checkbox]{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--accent)}
+.cwrap{border-top:1px solid var(--soft)}
+.cwrap>.crow:first-child{border-top:0}
+.crow.sub{padding:8px 0 8px 26px;border-top:1px dashed var(--soft);grid-template-areas:"info set" "hist hist"}
+.crow.sub .code{font-size:16px;min-width:26px;color:var(--muted)}
+.crow.sub .clib{font-weight:400;font-size:15px}
+.crow.sub .hist{padding-left:26px}
 .cm{grid-area:cm;justify-self:end;font-size:14px}
 .cm summary{cursor:pointer;color:var(--muted);font-weight:700}
 .cm input{margin-top:6px;width:min(284px,80vw)}
@@ -165,7 +174,8 @@ details.more .in{display:grid;gap:14px}
 @media (max-width:760px){
   .crow{grid-template-columns:1fr;grid-template-areas:"info" "set" "hist" "cm"}
   .lvset{grid-template-columns:repeat(5,1fr);justify-self:stretch}
-  .hist{padding-left:0}
+  .hist,.crow.sub .hist{padding-left:0}
+  .crow.sub{grid-template-areas:"info" "set" "hist"}
   .cm{justify-self:start}
   .compsum,.grid2,.row3,.row4{grid-template-columns:1fr}
   .who{grid-template-columns:1fr 1fr}
@@ -192,6 +202,8 @@ details.more .in{display:grid;gap:14px}
   .livret td.c,.livret th.c{text-align:center}
   .livret .id td{border:0;padding:1px 10px 1px 0}
   .livret .small{font-size:8.5pt;color:#3E4A5C}
+  .livret tr.sub td{font-size:8.5pt;font-weight:400;color:#3E4A5C;border-top-style:dotted}
+  .livret tr.sub td:nth-child(3){padding-left:12px}
   .livret .sig{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;break-inside:avoid}
   .livret .sig div{border:.75pt solid #6b7280;height:70px;padding:4px 6px;font-size:9pt}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -352,16 +364,29 @@ function vEleve(c){
 
 function semRow(st,mark){return `<div class="semrow"><span class="lbl">Semestre</span>${SEMS.map(s=>`<button class="semchip${mark&&mark(s)?' done':''}" data-act="sem" data-v="${s}" aria-pressed="${s===S.sem}">${s}</button>`).join('')}</div>`}
 
+/* Critères suivis : choisis pour toute la classe (c.crit = {C4:[0,2]}), notés élève par élève sous la clé « C4-2 » */
+const followed=(c,code)=>((c&&c.crit&&c.crit[code])||[]).slice().sort((a,b)=>a-b);
+const ckey=(code,i)=>`${code}-${i}`;
+function lvButtons(st,key,row,label){const cur=val(st,key,S.sem);
+  return `<div class="lvset" role="group" aria-label="Niveau ${esc(label)} en ${S.sem}">${LVS.map(v=>`<button class="lv l${v==='NE'?0:v}" data-act="lv" data-c="${key}" data-row="${row}" data-v="${v}" aria-pressed="${cur===v}" title="${esc(SCALE[LVS.indexOf(v)][1])}">${v}</button>`).join('')}</div>`}
+function histHTML(st,key){const b=best(st,key);
+  return `<span class="trail6" aria-label="Historique">${SEMS.map(s=>{const v=val(st,key,s);return `<span class="${lc(v)}${s===S.sem?' now':''}" title="${s}">${v||s}</span>`}).join('')}</span>
+      <span class="best">Meilleur niveau <span class="lvb ${b?lc(String(b)):''}">${b??'—'}</span></span>`}
 function rowHTML(st,[ep,code,lib]){
-  const cur=val(st,code,S.sem),b=best(st,code),com=st.com[code]||'';
-  return `<div class="crow" id="row-${code}">
+  const com=st.com[code]||'',c=cls(),fol=followed(c,code);
+  return `<div class="cwrap" id="row-${code}"><div class="crow">
     <div class="cinfo"><span class="code">${code}</span><span class="clib">${esc(lib)}</span></div>
-    <div class="lvset" role="group" aria-label="Niveau de ${code} en ${S.sem}">${LVS.map(v=>`<button class="lv l${v==='NE'?0:v}" data-act="lv" data-c="${code}" data-v="${v}" aria-pressed="${cur===v}" title="${esc(SCALE[LVS.indexOf(v)][1])}">${v}</button>`).join('')}</div>
-    <div class="hist"><span class="trail6" aria-label="Historique">${SEMS.map(s=>{const v=val(st,code,s);return `<span class="${lc(v)}${s===S.sem?' now':''}" title="${s}">${v||s}</span>`}).join('')}</span>
-      <span class="best">Meilleur niveau <span class="lvb ${b?lc(String(b)):''}">${b??'—'}</span></span>
-      <details class="crit" data-code="${code}"${openCrit.has(code)?' open':''}><summary>Critères d'évaluation (${CRIT[code].length})</summary><ul>${CRIT[code].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="hint">Annexe III de l'arrêté, recopiée mot pour mot.</p></details></div>
+    ${lvButtons(st,code,code,code)}
+    <div class="hist">${histHTML(st,code)}
+      <details class="crit" data-code="${code}"${openCrit.has(code)?' open':''}><summary>Critères d'évaluation (${CRIT[code].length}${fol.length?` · ${fol.length} suivi${fol.length>1?'s':''}`:''})</summary>
+        <p class="hint">Cochez un critère pour le suivre en détail : une ligne s'ajoute sous ${code}, pour tous les élèves de la classe.</p>
+        <ul>${CRIT[code].map((x,i)=>`<li><label><input type="checkbox" data-crit="${code}" data-i="${i}"${fol.includes(i)?' checked':''}> ${esc(x)}</label></li>`).join('')}</ul><p class="hint">Annexe III de l'arrêté, recopiée mot pour mot.</p></details></div>
     <details class="cm"${com?' open':''}><summary>Commentaire</summary><input type="text" data-k="com.${code}" value="${esc(com)}" aria-label="Commentaire ${code}"></details>
-  </div>`;
+  </div>${fol.map(i=>`<div class="crow sub">
+    <div class="cinfo"><span class="code">↳</span><span class="clib">${esc(CRIT[code][i])}</span></div>
+    ${lvButtons(st,ckey(code,i),code,`${code} critère ${i+1}`)}
+    <div class="hist">${histHTML(st,ckey(code,i))}</div>
+  </div>`).join('')}</div>`;
 }
 function compSum(st){
   return EPS.map(e=>{const cs=compsOf(e.id),n=cs.filter(([,code])=>(best(st,code)||0)>=3).length;
@@ -469,7 +494,7 @@ function livret(c,st){
   <table class="id"><tr><td><b>Élève :</b> ${esc(st.name)}</td><td><b>Classe :</b> ${esc(c.name)}</td><td><b>Cohorte :</b> ${esc(c.coh)}</td><td><b>Statut :</b> ${esc(st.statut)}</td></tr></table>
   <h2>A. Compétences · niveau en fin de semestre</h2>
   <table><thead><tr><th class="c">Épreuve</th><th class="c">Code</th><th>Compétence</th>${SEMS.map(s=>`<th class="c">${s}</th>`).join('')}<th class="c">Meilleur</th><th>Commentaire</th></tr></thead><tbody>
-  ${COMPS.map(([ep,code,lib])=>{const b=best(st,code);return `<tr><td class="c">${ep}</td><td class="c"><b>${code}</b></td><td>${esc(lib)}</td>${SEMS.map(s=>{const v=val(st,code,s);return `<td class="c ${lc(v)}">${v}</td>`}).join('')}<td class="c ${b?lc(String(b)):''}"><b>${b??'—'}</b></td><td>${esc(st.com[code])}</td></tr>`}).join('')}
+  ${COMPS.map(([ep,code,lib])=>{const b=best(st,code);return `<tr><td class="c">${ep}</td><td class="c"><b>${code}</b></td><td>${esc(lib)}</td>${SEMS.map(s=>{const v=val(st,code,s);return `<td class="c ${lc(v)}">${v}</td>`}).join('')}<td class="c ${b?lc(String(b)):''}"><b>${b??'—'}</b></td><td>${esc(st.com[code])}</td></tr>`+followed(c,code).map(i=>{const k=ckey(code,i),bk=best(st,k);return `<tr class="sub"><td></td><td></td><td>↳ ${esc(CRIT[code][i])}</td>${SEMS.map(s=>{const v=val(st,k,s);return `<td class="c ${lc(v)}">${v}</td>`}).join('')}<td class="c ${bk?lc(String(bk)):''}">${bk??'—'}</td><td></td></tr>`}).join('')}).join('')}
   </tbody></table>
   <p class="small">${EPS.map(e=>{const cs=compsOf(e.id);return `${e.id} : ${cs.filter(([,code])=>(best(st,code)||0)>=3).length} / ${cs.length} au niveau 3 ou 4`}).join(' · ')}. Échelle proposée : NE non évalué · 1 non maîtrisé · 2 insuffisamment maîtrisé · 3 maîtrisé · 4 bien maîtrisé. Le meilleur niveau est le plus haut atteint. Indicatif : la commission positionne l'élève sur la grille nationale.</p>
   <h2>B. Bilans semestriels</h2>
@@ -524,10 +549,10 @@ document.addEventListener('click',e=>{
     case 'open':S.st=b.dataset.id;S.view='el';break;
     case 'sec':S.sec=b.dataset.v;break;
     case 'sem':S.sem=b.dataset.v;break;
-    case 'lv':{const code=b.dataset.c,v=b.dataset.v;st.lv[code]=st.lv[code]||{};
-      if(st.lv[code][S.sem]===v)delete st.lv[code][S.sem];else st.lv[code][S.sem]=v;
-      save();const row=$('#row-'+code);row.outerHTML=rowHTML(st,COMPS.find(x=>x[1]===code));$('#compsum').innerHTML=compSum(st);
-      const nb=$(`#row-${code} .lv[data-v="${v}"]`);if(nb)nb.focus();return}
+    case 'lv':{const key=b.dataset.c,code=b.dataset.row,v=b.dataset.v;st.lv[key]=st.lv[key]||{};
+      if(st.lv[key][S.sem]===v)delete st.lv[key][S.sem];else st.lv[key][S.sem]=v;
+      save();redrawRow(st,code);
+      const nb=$(`#row-${code} .lv[data-c="${key}"][data-v="${v}"]`);if(nb)nb.focus();return}
     case 'pfadd':st.pf.push({ent:'',w:'',dates:'',taches:'',avis:''});break;
     case 'pfdel':{const p=st.pf[+b.dataset.i];if((p.ent||p.taches||p.avis||p.w)&&!confirm(`Retirer la PFMP ${+b.dataset.i+1} ?`))return;st.pf.splice(+b.dataset.i,1);break}
     case 'dsadd':st.ds[b.dataset.ep].push({t:'',lieu:'',sem:'',c:[],rq:''});break;
@@ -556,8 +581,12 @@ document.addEventListener('submit',e=>{
   const c={id:uid(),name:n,coh:'',students:[]};S.classes.push(c);S.cur=c.id;S.st=null;save();render();
   const d=$('#manage');d.open=true;setTimeout(()=>{d.scrollIntoView({behavior:'smooth'});$('#m-add').focus()},50);
 });
+function redrawRow(st,code){const row=$('#row-'+code);if(row)row.outerHTML=rowHTML(st,COMPS.find(x=>x[1]===code));$('#compsum').innerHTML=compSum(st)}
 document.addEventListener('input',e=>{
   const el=e.target;const c=cls();if(!c)return;
+  if(el.dataset.crit){const code=el.dataset.crit,i=+el.dataset.i;c.crit=c.crit||{};const l=c.crit[code]=c.crit[code]||[];
+    const k=l.indexOf(i);if(el.checked&&k<0)l.push(i);if(!el.checked&&k>=0)l.splice(k,1);save();redrawRow(stu(c),code);
+    const cb=$(`#row-${code} input[data-crit][data-i="${i}"]`);if(cb)cb.focus();return}
   if(el.dataset.ck){c[el.dataset.ck]=el.value;save();if(el.dataset.ck==='name'){const ch=$(`#classbar [data-id="${c.id}"]`);if(ch)ch.firstChild.textContent=el.value+' '}return}
   const k=el.dataset.k;if(!k)return;const st=stu(c);
   let v=el.value;if(k==='obj'){v=parseInt(v,10);if(!(v>0))return}
