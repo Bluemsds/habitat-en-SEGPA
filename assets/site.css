@@ -328,3 +328,25 @@ a.metier.on{background:#fff}
 /* Lien du jeu dans le menu : bien visible */
 .nav ul a.nav-jeu{display:flex;align-items:center;gap:6px;background:var(--mauve);color:#fff;border-color:var(--trait);box-shadow:3px 3px 0 var(--trait)}
 .nav ul a.nav-jeu:hover{background:var(--mauve);color:#fff;transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--trait)}
+
+/* Rubrique « Vers le lycée pro » (accueil) */
+.lp{background:var(--bleu-clair);border-block:2px solid var(--trait)}
+.lp .card{background:#fff}
+.lp-note{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:#fff;border:2px dashed var(--mauve);border-radius:16px;padding:16px 18px;margin-bottom:22px;max-width:860px;color:var(--gris);font-size:.98rem}
+.lp-note b{color:var(--mauve-f)}
+.lp-note svg{color:var(--mauve);margin-top:2px}
+.lp-epr{display:grid;gap:6px;margin:2px 0 0;padding:0;list-style:none;font-variant-numeric:tabular-nums}
+.lp-epr li{display:grid;grid-template-columns:3.2em 1fr auto;gap:10px;align-items:baseline;background:var(--bleu-clair);border:1px solid var(--trait);border-radius:10px;padding:6px 12px;font-size:.92rem;color:var(--gris)}
+.lp-epr b{font-family:var(--f-marque);color:var(--mauve-f)}
+.lp-epr i{font-style:normal;color:var(--mauve);font-weight:700}
+.card p.lp-maj{margin-top:auto;font-size:.85rem;font-weight:700;color:var(--ok)}
+.card p.lp-maj.wait{color:var(--pave);font-family:var(--f-main);font-size:1.2rem;font-weight:600}
+.lp-refs{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px;align-items:start}
+.lp-refs h3{font-size:1.3rem;margin-bottom:10px}
+.lp-refs ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.lp-refs li{display:grid;grid-template-columns:auto 1fr;gap:10px;font-size:.95rem}
+.lp-refs li::before{content:"";width:8px;height:8px;margin-top:.6em;background:var(--trait)}
+.lp-refs li.next::before{background:var(--pop);outline:1px solid var(--trait)}
+.lp-refs p{margin:0 0 8px}
+.lp-refs .hand{font-size:1.5rem;display:block}
+@media (max-width:900px){.lp-refs{grid-template-columns:1fr}}
