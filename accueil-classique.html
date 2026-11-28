@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Accueil classique · L'habitat en SEGPA</title>
+<meta name="description" content="Séances d'atelier prêtes à l'emploi pour les PLP Habitat en SEGPA : activités interactives pour le TNI, fiches élève et prof modifiables, suivi des compétences. De la 5e à la 3e.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4F6F9">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=2026-11-27a">
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="logo" href="index.html" aria-label="L'habitat en SEGPA, accueil">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 15 15 4l12 11" fill="none" stroke="#1F4FD1" stroke-width="3" stroke-linejoin="round"/><rect x="7" y="14" width="7" height="5" fill="#101828"/><rect x="16" y="14" width="7" height="5" fill="#101828"/><rect x="7" y="21" width="4" height="4" fill="#E0442F"/><rect x="12" y="21" width="4" height="4" fill="#FFC928"/><rect x="17" y="21" width="6" height="4" fill="#E0442F"/></svg>
+      <span>L'habitat <em>en SEGPA</em></span>
+    </a>
+    <ul>
+      <li><a href="#ressources">Ressources</a></li>
+      <li><a href="#metiers">Métiers</a></li>
+      <li><a href="#suivi">Mon suivi</a></li>
+      <li><a href="activites/jeu-metiers.html" class="nav-jeu"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0z" fill="#FFC928" stroke="#101828" stroke-width="2"/><rect x="2" y="16" width="20" height="3" rx="1.5" fill="#FFC928" stroke="#101828" stroke-width="2"/><rect x="10.5" y="6" width="3" height="5" fill="#101828"/></svg>Le jeu des métiers</a></li>
+      <li><a href="metier.html?m=parcours" data-nav="parcours">Parcours Avenir</a></li>
+      <li><a href="#lycee">Lycée pro</a></li>
+      <li><a href="#apropos">À propos</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="accueil">
+  <div class="wrap hero">
+    <div>
+      <div class="kicker">Ressources pour les PLP Habitat en SEGPA</div>
+      <h1>Des séances d'atelier <span class="px">prêtes à l'emploi</span></h1>
+      <p class="lead">Activités interactives pour le TNI, fiches élève et fiches prof à imprimer, et un suivi des compétences pour chaque élève. Classées par niveau, de la 5e à la 3e.</p>
+      <div class="btns">
+        <a class="btn btn-main" href="#ressources">Voir les ressources</a>
+        <a class="btn btn-ghost" href="suivi.html">Ouvrir mon suivi</a>
+      </div>
+      <span class="hand">Gratuit, sans compte élève, modifiable.</span>
+    </div>
+    <aside class="now" aria-label="Les métiers de l'habitat">
+      <div class="now-head">Les métiers de l'habitat</div>
+      <ul class="now-m" id="now"></ul>
+      <span class="hand">un clic, et on découvre le métier</span>
+    </aside>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><div class="kicker">Comment ça marche</div><h2>Trois étapes, de la préparation au bilan</h2></div>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><h3>Je choisis</h3><p>Par thème (sécurité, métiers, projets) et par niveau. Chaque ressource annonce son niveau et ce qu'elle contient.</p></div>
+        <div class="step"><span class="n">2</span><h3>Je fais la séance</h3><p>Au TNI avec les activités interactives et la consigne lue à voix haute, ou sur papier avec la fiche élève. La fiche prof donne le déroulé et le corrigé.</p></div>
+        <div class="step"><span class="n">3</span><h3>Je suis la progression des élèves</h3><p>Je note chaque compétence : métier (CAP), sécurité, socle commun. La fiche élève montre les progrès au fil de l'année.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ressources">
+    <div class="wrap">
+      <div class="sec-head"><div class="kicker">Ressources</div><h2>Toutes les séances</h2><p class="mute">Le bouton bleu ouvre l'activité au TNI. Les documents à imprimer sont listés sous « À télécharger ».</p></div>
+      <div class="filters" role="group" aria-label="Filtres">
+        <span class="lbl">Thème</span>
+        <button class="chip" data-th="all" aria-pressed="true">Tous</button>
+        <button class="chip" data-th="Sécurité" aria-pressed="false">Sécurité</button>
+        <button class="chip" data-th="Métiers" aria-pressed="false">Métiers</button>
+        <button class="chip" data-th="Projets" aria-pressed="false">Projets</button>
+        <span class="sep" aria-hidden="true"></span>
+        <span class="lbl">Niveau</span>
+        <button class="chip" data-lv="all" aria-pressed="true">Tous</button>
+        <button class="chip" data-lv="5e" aria-pressed="false">5e</button>
+        <button class="chip" data-lv="4e" aria-pressed="false">4e</button>
+        <button class="chip" data-lv="3e" aria-pressed="false">3e</button>
+        <span class="count" id="count"></span>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div id="soon"></div>
+    </div>
+  </section>
+
+  <section id="metiers">
+    <div class="wrap">
+      <div class="sec-head"><div class="kicker">Par métier</div><h2>Les métiers de l'habitat</h2><p class="mute">Une page par métier, avec toutes ses séances et ses documents. Les métiers sans flèche arrivent plus tard.</p></div>
+      <div class="metiers" id="mlist"></div>
+    </div>
+  </section>
+
+  <section id="lycee" class="lp">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Vers le lycée pro · bâtiment</div>
+        <h2>Des outils pour le Bac Pro ORGO</h2>
+        <p class="mute">Pour les collègues qui préparent leurs élèves de 3e au lycée professionnel, ou qui enseignent en gros œuvre. Le Bac Pro ORGO est rénové : la première session du nouveau diplôme a lieu en 2029.</p>
+      </div>
+
+      <div class="lp-note">
+        <svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="9.1" y="8.5" width="1.8" height="6" fill="currentColor"/><rect x="9.1" y="5.2" width="1.8" height="1.8" fill="currentColor"/></svg>
+        <div><b>Des outils de collègue, pas des documents officiels.</b> Je les fabrique à partir des textes publiés et je les mets à jour quand un nouveau texte sort. Chaque outil affiche sa date de mise à jour. À adapter à votre établissement et à vérifier avec votre inspection.</div>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="meta"><span class="tg lv">3e → lycée</span><span class="tg">Orientation</span></div>
+          <h3>Métiers et parcours</h3>
+          <p>De la SEGPA au CAP ou au Bac Pro : les formations du bâtiment, ce que l'élève y fait, les passerelles possibles.</p>
+          <p class="lp-maj wait">En préparation</p>
+        </article>
+
+        <article class="card">
+          <div class="meta"><span class="tg lv">Bac Pro</span><span class="tg">CCF</span></div>
+          <h3>Le référentiel et le CCF en une fiche</h3>
+          <p>Les épreuves professionnelles, leurs compétences et coefficients, et le déroulé du CCF : livret de suivi, portfolio, dossier de synthèse, commission.</p>
+          <ul class="lp-epr" aria-label="Épreuves professionnelles">
+            <li><b>E2</b><span>C1 à C4</span><i>coef 4</i></li>
+            <li><b>E31</b><span>C5 à C11</span><i>coef 6</i></li>
+            <li><b>E32</b><span>C12 à C14</span><i>coef 3</i></li>
+          </ul>
+          <p class="lp-maj wait">Fiche à télécharger en préparation</p>
+        </article>
+
+        <article class="card live">
+          <div class="meta"><span class="tg lv">Bac Pro</span><span class="tg">Appli</span><span class="tg">Excel</span></div>
+          <h3>LISAC : un exemple de livret de suivi</h3>
+          <p>Aucun modèle national n'est publié pour l'instant. Voici le mien : un classeur pour 24 élèves avec les niveaux de maîtrise par semestre, les bilans, les semaines de PFMP et le dossier de synthèse. Un élève exemple montre comment le remplir.</p>
+          <p>Il existe aussi en appli : on remplit le livret de chaque élève à l'écran, et on l'imprime pour le dossier de la commission. Les données restent dans votre navigateur.</p>
+          <div class="btns"><a class="btn btn-main" href="lisac.html">Ouvrir l'appli LISAC</a></div>
+          <p class="lp-maj">À jour au 27 novembre 2026</p>
+          <div class="docs"><div class="docs-t">À télécharger</div><ul><li class="two"><span>Classeur LISAC (24 élèves)</span><a href="fiches/lycee-pro/LISAC_Bac_Pro_ORGO.xlsx" download><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v9m0 0L5.5 7.5M9 11l3.5-3.5M3 14.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Excel</a></li></ul></div>
+        </article>
+      </div>
+
+      <div class="lp-refs">
+        <div>
+          <h3>Textes suivis</h3>
+          <ul>
+            <li>Arrêté du 23 janvier 2026 créant le Bac Pro ORGO, publié au Journal officiel le 6 février 2026.</li>
+            <li>Le référentiel et ses annexes : compétences, savoirs associés.</li>
+            <li>Ancien diplôme : dernière session en 2028. Nouveau diplôme : première session en 2029.</li>
+            <li class="next">Les outils seront mis à jour à chaque nouveau texte : grilles d'évaluation, notes de service, modèle national de livret s'il en sort un.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Vous pouvez aider</h3>
+          <p class="mute">Ces outils s'améliorent avec les retours des collègues qui les utilisent en classe.</p>
+          <span class="hand">Une erreur, un texte plus récent, une version améliorée ? Écrivez-moi, je corrige.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="suivi">
+    <div class="wrap">
+      <div class="suivi">
+        <div>
+          <div class="kicker">Mon suivi</div>
+          <h2 style="font-size:clamp(2rem,5vw,3rem);margin-top:12px">Les compétences de chaque élève, en un coup d'œil</h2>
+          <div class="lock"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true" style="flex:none;margin-top:3px"><rect x="4" y="10" width="14" height="10" rx="2" fill="currentColor"/><path d="M7 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><div>Les données restent sur votre ordinateur. <span>Prénoms uniquement, aucun envoi sur internet, export vers un tableur.</span></div></div>
+          <div class="btns"><a class="btn btn-main" href="suivi.html">Ouvrir mon suivi</a><a class="btn btn-ghost" href="progression.html">Ma progression de l'année</a></div>
+        </div>
+        <div>
+          <div class="blocs">
+            <div class="bloc"><span class="c" style="background:var(--mauve-f)"></span><b>Métier (CAP)</b><p>Compétences du référentiel, par exemple « Choisir les matériels et les outillages ».</p></div>
+            <div class="bloc"><span class="c" style="background:var(--mauve)"></span><b>Sécurité</b><p>EPI, règlement, outils et machines, risques, rangement, gestes et postures.</p></div>
+            <div class="bloc"><span class="c" style="background:var(--pave)"></span><b>Socle commun</b><p>Domaines 1 à 5, avec l'échelle officielle de maîtrise.</p></div>
+          </div>
+          <div class="scale" aria-label="Échelle de maîtrise">
+            <i style="background:#fde2df;color:#b3261e">Insuffisante</i><i style="background:#fdf0d5;color:#8a5a00">Fragile</i><i style="background:#dcf3e5;color:#1e6b3f">Satisfaisante</i><i style="background:#dceafb;color:#1a4f8a">Très bonne</i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apropos">
+    <div class="wrap about">
+      <div class="avatar" aria-hidden="true">DS</div>
+      <div>
+        <div class="kicker">À propos</div>
+        <h2 style="font-size:clamp(1.8rem,4.5vw,2.6rem);margin-top:10px">Un site fait par un prof d'atelier, pour les profs d'atelier</h2>
+        <p>Site conçu et réalisé par M. Dos Santos, professeur de lycée professionnel (PLP) en génie civil, construction et réalisation des ouvrages, affecté en SEGPA. Les ressources sont testées en classe avec les élèves de 5e, 4e et 3e du collège avant d'être publiées ici.</p>
+        <p class="mute">Ressources libres de réutilisation pour un usage pédagogique non commercial.</p>
+        <span class="hand">Une idée, une correction, une ressource à partager ? <span class="contact" data-u="serge.dos-santos" data-d="ac-versailles.fr" data-t="Écrivez-moi">Écrivez-moi : serge.dos-santos [arobase] ac-versailles.fr</span>.</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>L'habitat en SEGPA · ressources pour l'atelier Habitat</span><span>Site réalisé par M. Dos Santos, PLP</span></div></footer>
+
+<script src="assets/site.js?v=2026-11-20a"></script>
+<script src="assets/compte.js?v=2026-11-20a"></script>
+<script>
+let th="all",lv="all";
+function render(){
+  const L=R.filter(r=>(th==="all"||r.th===th)&&(lv==="all"||r.lv===lv)), ok=L.filter(dispo), av=L.filter(r=>!dispo(r));
+  document.getElementById('grid').innerHTML=ok.map(r=>carte(r)).join('')||'<p class="mute">Aucune ressource disponible pour ce filtre pour le moment.</p>';
+  document.getElementById('soon').innerHTML=av.length?`<div class="sub-head"><h3>En préparation</h3><span class="mute">${av.length} ressource${av.length>1?"s":""}</span></div>${aVenir(av)}`:'';
+  document.getElementById('count').textContent=`${ok.length} disponible${ok.length>1?"s":""} · ${av.length} en préparation`;
+  document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===th));
+  document.querySelectorAll('[data-lv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===lv));
+}
+document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{th=b.dataset.th;render()});
+document.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{lv=b.dataset.lv;render()});
+render();
+document.getElementById('now').innerHTML=M.filter(([k])=>PHOTO_M[k]).map(([k,n])=>{const L=ressourcesMetier(k),ok=L.filter(dispo).length;
+  return `<li><a href="metier.html?m=${k}"><img src="img/outils/${PHOTO_M[k]}.jpg" alt="" loading="lazy"><span><b>${esc(n)}</b><small${ok?' class="ok"':''}>${ok?`${ok} ressource${ok>1?"s":""}`:L.length?"en préparation":"bientôt"}</small></span></a></li>`}).join('')
+  +(()=>{const n=R.filter(r=>r.m==="parcours"&&dispo(r)).length;return `<li class="pa"><a href="metier.html?m=parcours"><span class="pa-ic" aria-hidden="true">▶</span><span><b>Parcours Avenir · Le tour du monde des bâtisseurs</b><small class="ok">5e · ${n} séances, dont les étapes en vidéo</small></span></a></li>`})();
+document.getElementById('mlist').innerHTML=cartesMetiers();
+</script>
+</body>
+</html>
