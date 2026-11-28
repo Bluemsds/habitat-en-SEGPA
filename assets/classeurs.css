@@ -169,9 +169,12 @@ body.bd .label,body.bd .inside{background:#fffdf6;border:3px solid var(--ink);bo
 body.bd .leaf .back{background-image:none;border:3px solid var(--ink)}
 body.bd .flyer{box-shadow:none}
 @media (min-width:721px){
-  body.bd .page,body.bd .leaf{left:59.5%;top:5%;bottom:8%;width:calc(39.5% - var(--tabw))}
+  /* feuille sur toute la moitié droite du classeur ; intercalaires sortis à droite du classeur (demande de David, 29/11) */
+  body.bd .binder{width:min(1300px,calc(100% / 1.13),calc((100dvh - 150px) * var(--ar)));margin-right:var(--tabw)}
+  body.bd .page,body.bd .leaf{left:59.5%;top:3%;bottom:5%;width:39.5%}
+  body.bd .desk{padding-block:10px 12px;gap:8px}
   body.bd .leaf{transform-origin:calc(var(--bw) * -.095) 50%}
-  body.bd .tabs{left:calc(99% - var(--tabw));top:5%;bottom:8%}
+  body.bd .tabs{left:99%;top:3%;bottom:5%}
 }
 @media (prefers-reduced-motion:reduce){.spine,.tab,.btn{transition:none}}
 
