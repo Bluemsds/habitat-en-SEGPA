@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Après la 3e · Formations du bâtiment en Essonne · L'habitat en SEGPA</title>
+<meta name="description" content="Les CAP et bacs pro du bâtiment en Essonne, par métier et par lycée, et le chemin après la 3e SEGPA. Données d'orientation91.fr.">
+<meta name="theme-color" content="#F4F6F9">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=2026-11-20a">
+<link rel="stylesheet" href="assets/orientation.css?v=2026-11-29b">
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="logo" href="index.html" aria-label="L'habitat en SEGPA, accueil">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 15 15 4l12 11" fill="none" stroke="#1F4FD1" stroke-width="3" stroke-linejoin="round"/><rect x="7" y="14" width="7" height="5" fill="#101828"/><rect x="16" y="14" width="7" height="5" fill="#101828"/><rect x="7" y="21" width="4" height="4" fill="#E0442F"/><rect x="12" y="21" width="4" height="4" fill="#FFC928"/><rect x="17" y="21" width="6" height="4" fill="#E0442F"/></svg>
+      <span>L'habitat <em>en SEGPA</em></span>
+    </a>
+    <ul>
+      <li><a href="index.html#ressources">Ressources</a></li>
+      <li><a href="index.html#metiers">Métiers</a></li>
+      <li><a href="suivi.html">Mon suivi</a></li>
+      <li><a href="activites/jeu-metiers.html" class="nav-jeu"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0z" fill="#FFC928" stroke="#101828" stroke-width="2"/><rect x="2" y="16" width="20" height="3" rx="1.5" fill="#FFC928" stroke="#101828" stroke-width="2"/><rect x="10.5" y="6" width="3" height="5" fill="#101828"/></svg>Le jeu des métiers</a></li>
+      <li><a href="metier.html?m=parcours">Parcours Avenir</a></li>
+      <li><a href="index.html#lycee" aria-current="page">Lycée pro</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <div class="wrap m-hero">
+    <a class="crumb" href="index.html#lycee">← Classeur Lycée pro</a>
+    <div class="kicker">Orientation · après la 3e</div>
+    <h1>Les formations du bâtiment en Essonne</h1>
+    <p class="lead">Quel CAP, quel bac pro, dans quel lycée ? <b id="o-nb"></b>. Clique sur un métier ou sur un lycée pour tout voir.</p>
+    <div class="o-tabs" role="tablist" aria-label="Choisir la vue">
+      <button role="tab" data-v="metiers" aria-selected="true">Par métier</button>
+      <button role="tab" data-v="lycees" aria-selected="false">Par lycée</button>
+      <button role="tab" data-v="chemin" aria-selected="false">Après la SEGPA</button>
+    </div>
+  </div>
+
+  <section id="v-metiers" class="o-vue">
+    <div class="wrap">
+      <div class="o-filtres"><button class="o-btn" id="o-segpa" aria-pressed="false"><span class="o-dot"></span>Seulement les métiers avec un CAP prioritaire SEGPA</button></div>
+      <div id="o-familles"></div>
+    </div>
+  </section>
+
+  <section id="v-lycees" class="o-vue" hidden>
+    <div class="wrap">
+      <div class="o-filtres">
+        <button class="o-btn" data-fe="tout" aria-pressed="true">Tous</button>
+        <button class="o-btn" data-fe="segpa" aria-pressed="false">Avec un CAP prioritaire SEGPA</button>
+        <button class="o-btn" data-fe="LP" aria-pressed="false">Lycées pro</button>
+        <button class="o-btn" data-fe="CFA" aria-pressed="false">CFA (apprentissage)</button>
+        <button class="o-btn" data-fe="EREA" aria-pressed="false">EREA</button>
+      </div>
+      <div class="o-lgrid" id="o-lycees"></div>
+    </div>
+  </section>
+
+  <section id="v-chemin" class="o-vue" hidden>
+    <div class="wrap">
+      <ol class="o-chemin">
+        <li class="c1"><span class="o-num">1</span><div><h2>En 3e SEGPA</h2><p>Tu choisis un métier et tu fais tes vœux avec ton professeur principal. Les stages et les portes ouvertes aident à choisir.</p></div></li>
+        <li class="c2"><span class="o-num">2</span><div><h2>Le CAP, en 2 ans</h2><p>Le CAP apprend un métier précis : maçon, peintre, électricien… Trois façons de le préparer :</p>
+          <ul class="o-3">
+            <li><b>Au lycée pro</b>Cours et atelier au lycée, avec des stages en entreprise.</li>
+            <li><b>En apprentissage</b>Tu es salarié d'une entreprise, payé, et tu vas en cours au CFA. Il faut trouver un patron.</li>
+            <li><b>En EREA</b>Un lycée adapté, avec plus d'aide et souvent un internat. Entrée par une commission spéciale.</li>
+          </ul></div></li>
+        <li class="c3"><span class="o-num">3</span><div><h2>Après le CAP</h2><p>Tu peux travailler tout de suite, ou continuer :</p>
+          <ul class="o-3">
+            <li><b>Bac pro en 2 ans</b>Tu entres directement en 1re pro.</li>
+            <li><b>Brevet professionnel (BP)</b>En apprentissage, pour devenir ouvrier très qualifié.</li>
+            <li><b>Certificat de spécialisation</b>Un an pour apprendre une spécialité en plus.</li>
+          </ul></div></li>
+      </ol>
+      <div class="o-legende">
+        <h2>Ce que veulent dire les étiquettes</h2>
+        <ul>
+          <li><span class="o-tag segpa">✔ Prioritaire SEGPA</span>Les élèves de 3e SEGPA passent en priorité sur ce CAP.</li>
+          <li><span class="o-tag profil">Commission SEGPA</span>Les élèves de 3e générale passent d'abord. Pour un élève de SEGPA, une commission étudie la demande : en parler au professeur principal.</li>
+          <li><span class="o-tag erea">EREA</span>Établissement adapté : entrée par une commission spéciale.</li>
+          <li><span class="o-tag appr">Apprentissage</span>Il faut un contrat avec une entreprise.</li>
+          <li><span class="o-tag pl">12 places</span>Le nombre de places à la rentrée.</li>
+        </ul>
+        <p>Le <b>bac pro en 3 ans</b> se prépare aussi juste après la 3e : une 2de commune à plusieurs métiers, puis une spécialité en 1re. C'est plus long et plus scolaire : on en parle avec le professeur principal.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><p class="note"><b>Source :</b> <span id="o-maj"></span> Les places et les dates changent chaque année : vérifiez sur le site de l'établissement et sur l'ONISEP avant de conseiller un élève.</p></div>
+</main>
+
+<dialog id="o-dlg" aria-labelledby="o-dlg-t">
+  <div class="o-dlg-bar"><button class="o-btn" id="o-back" hidden>← Retour</button><span></span><button class="o-btn" id="o-close" aria-label="Fermer">Fermer ✕</button></div>
+  <div id="o-dlg-body"></div>
+</dialog>
+
+<footer><div class="wrap"><span>L'habitat en SEGPA · ressources pour l'atelier Habitat</span><span>Site réalisé par M. Dos Santos, PLP</span></div></footer>
+
+<script src="activites/jeu-metiers-donnees.js?v=2026-11-29b"></script>
+<script src="assets/orientation-donnees.js?v=2026-11-29b"></script>
+<script src="assets/orientation.js?v=2026-11-29b"></script>
+</body>
+</html>

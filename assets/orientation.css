@@ -1,0 +1,115 @@
+/* Page orientation.html : formations du bâtiment en Essonne. Style « Atelier » : traits 3px, ombres décalées, encre/bleu/jaune/rouge. */
+.o-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.o-tabs button{min-height:52px;padding:0 22px;border:3px solid var(--trait);border-radius:999px;background:#fff;font-weight:700;font-size:1.05rem;box-shadow:4px 4px 0 var(--trait);transition:transform .12s,box-shadow .12s}
+.o-tabs button:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--trait)}
+.o-tabs button[aria-selected="true"]{background:var(--mauve);color:#fff}
+.o-vue{padding-block:30px 40px}
+
+.o-btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:6px 16px;border:3px solid var(--trait);border-radius:999px;background:#fff;color:var(--craie);font-weight:700;text-decoration:none;box-shadow:3px 3px 0 var(--trait);transition:transform .12s,box-shadow .12s}
+.o-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--trait)}
+.o-btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--trait)}
+.o-btn.blue{background:var(--mauve);color:#fff}
+.o-btn[aria-pressed="true"]{background:#FFC928}
+.o-dot{width:16px;height:16px;border-radius:4px;border:2px solid var(--trait);background:#fff;flex:none}
+.o-btn[aria-pressed="true"] .o-dot{background:var(--trait);box-shadow:inset 0 0 0 3px #FFC928}
+.o-filtres{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+
+/* familles et métiers */
+.o-famille{margin-bottom:36px}
+.o-famille h2{font-size:clamp(1.5rem,4vw,2rem);display:flex;align-items:center;gap:12px}
+.o-sw{width:26px;height:26px;border:3px solid var(--trait);border-radius:6px;flex:none;transform:rotate(-6deg)}
+.o-acc{margin:6px 0 16px;color:var(--gris)}
+.o-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.o-met{display:flex;align-items:center;gap:12px;text-align:left;padding:10px;background:#fff;border:3px solid var(--trait);border-radius:14px;box-shadow:5px 5px 0 var(--trait);transition:transform .12s,box-shadow .12s;min-width:0}
+.o-met:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--mauve)}
+.o-met b{display:block;font-size:1.08rem;line-height:1.2}
+.o-met small{display:block;color:var(--gris);font-size:.88rem;margin-top:2px}
+.o-met .o-tag{margin-top:6px;display:inline-block;font-style:normal}
+.o-met.vide{background:#F4F6F9}
+.o-met.vide small{color:var(--rouge);font-weight:700}
+.o-ph{width:64px;height:76px;border-radius:10px;object-fit:cover;object-position:top;border:2px solid var(--trait);flex:none;background:#E8EEFF}
+.o-ph-x{display:grid;place-items:center;font-family:var(--f-marque);font-weight:800;font-size:1.7rem;background:#FFC928;color:var(--trait)}
+.o-ph-e{font-size:1rem;background:var(--mauve);color:#fff}
+
+/* étiquettes */
+.o-tag{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 8px;border:2px solid var(--trait);border-radius:999px;background:#fff;white-space:nowrap}
+.o-tag.segpa{background:#1E9E5A;color:#fff}
+.o-tag.profil{background:#FFC928}
+.o-tag.erea{background:#E8EEFF}
+.o-tag.appr{background:var(--mauve);color:#fff}
+.o-tag.pl{background:#F4F6F9}
+.o-tags{display:flex;flex-wrap:wrap;gap:6px}
+
+/* lycées */
+.o-lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.o-lyc{display:flex;flex-direction:column;gap:6px;text-align:left;padding:14px 16px;background:#fff;border:3px solid var(--trait);border-radius:14px;box-shadow:5px 5px 0 var(--trait);transition:transform .12s,box-shadow .12s}
+.o-lyc:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--mauve)}
+.o-lyc b{font-family:var(--f-marque);font-size:1.25rem;line-height:1.1}
+.o-kick{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--mauve)}
+.o-chips{display:flex;flex-wrap:wrap;gap:6px}
+.o-chips i{font-style:normal;font-size:.82rem;padding:2px 8px;border-radius:8px;background:#F4F6F9;border:1px solid var(--trait)}
+.o-chips i.s{background:#DCF3E5;border-color:#1E9E5A;font-weight:700}
+.o-chips i.b{background:#E8EEFF}
+
+/* chemin après la SEGPA */
+.o-chemin{list-style:none;margin:0;padding:0;display:grid;gap:18px;max-width:900px}
+.o-chemin>li{display:grid;grid-template-columns:auto 1fr;gap:16px;background:#fff;border:3px solid var(--trait);border-radius:16px;padding:18px;box-shadow:6px 6px 0 var(--trait)}
+.o-chemin>li.c1{box-shadow:6px 6px 0 #FFC928}.o-chemin>li.c2{box-shadow:6px 6px 0 var(--mauve)}.o-chemin>li.c3{box-shadow:6px 6px 0 var(--rouge)}
+.o-chemin h2{font-size:1.5rem}
+.o-chemin p{margin:6px 0 0}
+.o-num{width:48px;height:48px;border:3px solid var(--trait);border-radius:50%;display:grid;place-items:center;font-family:var(--f-marque);font-weight:800;font-size:1.4rem;background:#FFC928}
+.o-3{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.o-3 li{border:2px solid var(--trait);border-radius:12px;padding:10px 12px;background:#F4F6F9;font-size:.95rem}
+.o-3 b{display:block;font-size:1.05rem;margin-bottom:2px}
+.o-legende{margin-top:30px;max-width:900px}
+.o-legende h2{font-size:1.5rem;margin-bottom:12px}
+.o-legende ul{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:10px}
+.o-legende li{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+
+/* fenêtre de détail */
+#o-dlg{width:min(860px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:3px solid var(--trait);border-radius:18px;box-shadow:8px 8px 0 var(--trait);background:#fff;color:var(--craie)}
+#o-dlg::backdrop{background:rgba(16,24,40,.55)}
+.o-dlg-bar{position:sticky;top:0;z-index:1;display:flex;gap:10px;align-items:center;padding:12px 16px;background:#fff;border-bottom:3px solid var(--trait)}
+.o-dlg-bar span{flex:1}
+#o-dlg-body{padding:18px 20px 26px}
+.o-head{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.o-head .o-ph{width:96px;height:114px}
+.o-head h2{font-size:clamp(1.6rem,5vw,2.3rem)}
+.o-head p{margin:6px 0 0;color:#2C3A50}
+.o-vh{font-size:1.6rem;margin:4px 0 12px}
+.o-acts{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.o-note{background:#FFF6D6;border:2px solid var(--trait);border-radius:12px;padding:10px 14px;margin:12px 0}
+.o-sub{font-size:1.35rem;margin:22px 0 10px}
+.o-form{border:3px solid var(--trait);border-radius:14px;padding:14px 16px;margin-bottom:14px;background:#fff}
+.o-form.cap{box-shadow:5px 5px 0 #FFC928}.o-form.bac{box-shadow:5px 5px 0 var(--mauve)}
+.o-form p{margin:8px 0}
+.o-fh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.o-fh h3{font-size:1.3rem}
+.o-niv{font-family:var(--f-marque);font-weight:800;font-size:.9rem;padding:3px 10px;border:2px solid var(--trait);border-radius:8px;background:#FFC928;white-space:nowrap}
+.o-form.bac .o-niv,.o-niv.bac{background:var(--mauve);color:#fff}
+.o-niv.sm{font-size:.78rem;padding:2px 8px}
+.o-fam{font-size:.95rem}
+.o-spe{margin:4px 0 8px;padding-left:20px;font-size:.95rem}
+.o-off{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.o-off li{display:flex;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;align-items:center;padding:8px 10px;border-radius:10px;background:#F4F6F9}
+.o-off small{color:var(--gris)}
+.o-lien{background:none;border:0;padding:0;font-weight:700;color:var(--mauve);text-decoration:underline;text-underline-offset:3px;text-align:left}
+.o-lien:hover{color:var(--trait)}
+.o-form details{margin-top:8px;border-top:2px dashed #CDD5E1;padding-top:8px}
+.o-form summary{cursor:pointer;font-weight:700;min-height:32px}
+.o-form details ul{margin:6px 0;padding-left:20px}
+.o-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.o-row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;width:100%;text-align:left;padding:10px 12px;background:#fff;border:3px solid var(--trait);border-radius:12px;box-shadow:3px 3px 0 var(--trait)}
+.o-row:hover{box-shadow:4px 4px 0 var(--mauve)}
+.o-row b{flex:1;min-width:160px}
+
+@media (max-width:560px){
+  .o-tabs button{flex:1;padding:0 12px;font-size:.95rem}
+  .o-head .o-ph{width:72px;height:86px}
+  #o-dlg-body{padding:14px 14px 22px}
+}
+.o-btn[hidden]{display:none}
+.o-lgrid{align-items:start}
+.o-legende li{display:grid;grid-template-columns:190px 1fr;gap:12px;align-items:baseline}
+.o-legende li .o-tag{justify-self:start}
+@media (max-width:560px){.o-legende li{grid-template-columns:1fr;gap:4px}}

@@ -82,7 +82,10 @@ const CLASSEURS=[
     ['Bac Pro ORGO',()=>txt('Le référentiel et le CCF','<p>Les épreuves professionnelles, leurs compétences et coefficients. Fiche à télécharger en préparation.</p><div class="epr"><b>E2</b><span>C1 à C4</span><i>coef 4</i><b>E31</b><span>C5 à C11</span><i>coef 6</i><b>E32</b><span>C12 à C14</span><i>coef 3</i></div>')
       +txt('Textes suivis','<ul><li>Arrêté du 23 janvier 2026 créant le Bac Pro ORGO, publié au Journal officiel le 6 février 2026.</li><li>Ancien diplôme : dernière session en 2028. Nouveau diplôme : première session en 2029.</li><li>Les outils seront mis à jour à chaque nouveau texte.</li></ul>')
       +txt('','<p><b>Des outils de collègue, pas des documents officiels.</b> À adapter à votre établissement et à vérifier avec votre inspection.</p>')],
-    ['Orientation',()=>txt('Métiers et parcours','<p>De la SEGPA au CAP ou au Bac Pro : les formations du bâtiment, ce que l’élève y fait, les passerelles possibles.</p>')+prepHTML([{t:'Métiers et parcours',lv:'3e → lycée'}])]
+    /* Orientation (29/11) : page orientation.html, données recopiées d'orientation91.fr (CAP et bacs pro du bâtiment en Essonne) */
+    ['Orientation',()=>txt('Après la 3e : le bâtiment en Essonne','<p>Les 41 métiers du bâtiment, avec pour chacun le CAP ou le bac pro qui y mène et les lycées et CFA de l’Essonne qui le préparent. Les CAP <b>prioritaires SEGPA</b> sont repérés.</p>')
+      +`<div class="docs">${goBtn('orientation.html#metiers','Les formations par métier','PAGE')}${goBtn('orientation.html#lycees','Les formations par lycée','PAGE')}${goBtn('orientation.html#chemin','Le chemin après la SEGPA','PAGE')}</div>`
+      +txt('','<p>Données d’<a href="https://orientation91.fr" target="_blank" rel="noopener">orientation91.fr</a>, mises à jour chaque année. Places et dates à vérifier avant de conseiller un élève.</p>')]
    ]},
   {id:'apropos',name:'À propos',col:'yellow',intro:'Un site fait par un prof d’atelier, pour les profs d’atelier.',
    tabs:[
